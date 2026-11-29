@@ -24,6 +24,9 @@ vim.o.termguicolors = true
 vim.o.updatetime = 200
 vim.o.completeopt = "menuone,noinsert,noselect"
 
+-- Netrw
+
+
 -- display
 -- vim.o.guicursor = "i:block"
 vim.o.number = true

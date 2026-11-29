@@ -64,9 +64,9 @@ output * {
     adaptive_sync off
 }
 
-# output $telebastard {
-#     mode 1920x1080@60hz
-# }
+output $telebastard {
+    mode 1920x1080@60hz
+}
 
 output * bg ~/wallpapers/dieterbaby.webp fill
 

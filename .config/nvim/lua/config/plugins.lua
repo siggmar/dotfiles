@@ -14,6 +14,7 @@ vim.pack.add({
 	"https://github.com/norcalli/nvim-colorizer.lua", -- color highlight
 	"https://github.com/stevearc/conform.nvim", -- formatter
 	"https://github.com/folke/flash.nvim", -- movement
+	"https://github.com/MeanderingProgrammer/render-markdown.nvim",
 
 	-- Lsp
 	"https://github.com/mason-org/mason.nvim",
@@ -27,4 +28,3 @@ vim.pack.add({
 	"https://github.com/folke/tokyonight.nvim",
 	"https://github.com/mellow-theme/mellow.nvim",
 })
-

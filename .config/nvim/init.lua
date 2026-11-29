@@ -8,23 +8,12 @@ require("config.lsp")
 -- ######################################### --
 
 -- treesitter
-require("nvim-treesitter.configs").setup({
-	ensure_installed = { "lua", "c", "python" },
-	sync_install = false,
-	auto_install = true,
-	highlight = { enable = true },
-	indent = { enable = false },
-	incremental_selection = {
-		enable = true,
-		keymaps = {
-			init_selection = "gnn",
-			node_incremental = "grn",
-			node_decremental = "grm",
-		},
-	},
-	ignore_install = {},
-	modules = {},
-})
+
+require("nvim-treesitter").install{
+    "lua",
+    "c",
+    "python",
+}
 
 -- mason
 require("mason").setup()
@@ -41,6 +30,11 @@ require("mason-lspconfig").setup({
 			vim.lsp.enable(server_name)
 		end,
 	},
+})
+
+-- markdown render 
+require('render-markdown').setup({
+    file_types = { 'markdown', 'quarto' },
 })
 
 -- color highlight
@@ -104,9 +98,9 @@ require("lualine").setup({
 		lualine_b = { "branch", "diff", "diagnostics" },
 		lualine_c = {
 			"filename",
-			function()
-				return vim.fn["nvim_treesitter#statusline"](180)
-			end,
+			-- function()
+			-- 	return vim.fn["nvim_treesitter#statusline"](180)
+			-- end,
 		},
 		lualine_x = { "encoding", "fileformat", "filetype" },
 		lualine_y = { "progress" },

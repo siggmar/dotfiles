@@ -6,40 +6,36 @@ local function on_attach(client, bufnr)
 	local map = vim.keymap.set
 	local opts = { noremap = true, silent = true, buffer = bufnr }
 
-	map("n", "<leader>ca", function()
-		vim.lsp.buf.code_action()
-	end, opts)
-
-	map("n", "<leader>k", function()
-		vim.diagnostic.open_float()
-	end, opts)
-
+	map("n", "<leader>ca", vim.lsp.buf.code_action, opts)
+	map("n", "<leader>k", vim.diagnostic.open_float, opts)
 	map("n", "gd", vim.lsp.buf.definition, opts)
 	map("n", "gr", vim.lsp.buf.references, opts)
 	map("n", "gi", vim.lsp.buf.implementation, opts)
 	map("n", "K", vim.lsp.buf.hover, opts)
 
 	-- diagnostics
-	vim.diagnostic.config({
-		virtual_text = true,
-		signs = true,
-		update_in_insert = false,
-		underline = true,
-		severity_sort = false,
-		float = {
-			border = "rounded",
-			source = true,
-			header = "",
-			prefix = "",
-		},
-	})
+	-- vim.diagnostic.config({
+	-- 	virtual_text = true,
+	-- 	signs = true,
+	-- 	update_in_insert = false,
+	-- 	underline = true,
+	-- 	severity_sort = false,
+	-- 	float = {
+	-- 		border = "rounded",
+	-- 		source = true,
+	-- 		header = "",
+	-- 		prefix = "",
+	-- 	},
+	-- })
 
 	vim.diagnostic.config({
 		virtual_text = {
-			prefix = function(diagnostic)
-				local symbols = { [vim.diagnostic.severity.ERROR] = ";; error: " }
-				return symbols[diagnostic.severity] or ""
-			end,
+			severity = vim.diagnostic.severity.ERROR,
+			-- prefix = function(diagnostic)
+			-- 	local symbols = { [vim.diagnostic.severity.ERROR] = ";; error: " }
+			-- 	return symbols[diagnostic.severity] or ""
+			-- end,
+			prefix = ";; error: ",
 			spacing = 2,
 			source = "if_many",
 		},
@@ -88,6 +84,11 @@ vim.lsp.config("clangd", {
 	},
 	on_attach = on_attach,
 	capabilities = capabilities,
+})
+
+vim.lsp.config("pylsp", {
+	capabilities = capabilities,
+	on_attach = on_attach,
 })
 
 vim.lsp.config("lua_ls", {
