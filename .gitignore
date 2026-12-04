@@ -10,3 +10,4 @@
 config.h
 blocks.h
 compile_commands.json
+nvim-pack-lock.json

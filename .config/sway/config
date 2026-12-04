@@ -75,9 +75,9 @@ exec swayidle \
     resume 'brightnessctl -r' \
     timeout 540 'sh -c "$lock_cmd"' \
     timeout 600 'swaymsg "output * dpms off"' \
-    resume 'swaymsg "output * dpms on"' \
-    timeout 900 'systemctl suspend' \
-    before-sleep 'sh -c "$lidlock"'
+    resume 'swaymsg "output * dpms on"'
+    # timeout 900 'systemctl suspend' \
+    # before-sleep 'sh -c "$lidlock"'
 
 
 bindsym $mod+Shift+p exec sh -c "$lock_cmd"
