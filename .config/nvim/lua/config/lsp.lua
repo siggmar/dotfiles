@@ -89,6 +89,14 @@ vim.lsp.config("clangd", {
 vim.lsp.config("pylsp", {
 	capabilities = capabilities,
 	on_attach = on_attach,
+
+})
+
+vim.lsp.config("bashls", {
+    cmd = { "bash-language-server", "start" },
+    filetypes = { "sh", "bash" },
+    capabilities = capabilities,
+    on_attach = on_attach,
 })
 
 vim.lsp.config("lua_ls", {

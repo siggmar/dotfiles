@@ -9,11 +9,11 @@ require("config.lsp")
 
 -- treesitter
 
-require("nvim-treesitter").install{
-    "lua",
-    "c",
-    "python",
-}
+require("nvim-treesitter").install({
+	"lua",
+	"c",
+	"python",
+})
 
 -- mason
 require("mason").setup()
@@ -32,9 +32,9 @@ require("mason-lspconfig").setup({
 	},
 })
 
--- markdown render 
-require('render-markdown').setup({
-    file_types = { 'markdown', 'quarto' },
+-- markdown render
+require("render-markdown").setup({
+	file_types = { "markdown", "quarto" },
 })
 
 -- color highlight
@@ -134,10 +134,18 @@ require("conform").setup({
 					.. "}",
 			},
 		},
+		shfmt = {
+			prepend_args = {
+				"-i",
+				"4",
+			},
+		},
 	},
 
 	-- Map of filetype to formatters
 	formatters_by_ft = {
+		bash = { "shfmt" },
+		sh = { "shfmt" },
 		lua = { "stylua" },
 		python = { "black" },
 		c = { "clang-format" },
